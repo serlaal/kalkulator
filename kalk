@@ -1,0 +1,109 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src= "./script.js"></script>
+    <title>Kalkulator</title>
+</head>
+<body>
+    
+  <div>
+    <div id="naglowek" class="naglowek"> Kalkulator</div>
+    <div>
+        <input type="number" id="xValue" value="0">
+    </div>
+    <div>
+        <input type="number" id="yValue" value="0">
+    </div>
+    <div>
+        <input type="number" id="idWynik" disabled>
+    </div>
+
+        <button onclick="wynik('+')">SUMA</button>
+   
+    <div>
+        <button onclick="wynik('-')">ROZNICA</button>
+    </div>
+    <div>
+        <button onclick="wynik('*')">ILOCZYN</button>
+    </div>
+    <div>
+        <button onclick="wynik('/')">ILORAZ</button>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+----------------
+script
+//deklaracja "stalej"
+var PI = 3.14;
+
+
+function suma(x, y) {
+    
+
+    var header = document.getElementById('naglowek');
+    header.style.color = "green"; 
+    header.style.backgroundColor = "red";
+    header.style.fontSize = "28px";
+
+    return parseFloat(x) + parseFloat(y);
+}
+function roznica(x , y) {
+
+    var header = document.getElementById('naglowek');
+    header.style.color = "blue"; 
+    header.style.backgroundColor = "gold";
+    header.style.fontSize = "28px";
+    return parseFloat(x) - parseFloat(y);
+
+}
+
+function iloczyn(x , y) {
+
+    return parseFloat(x) * parseFloat(y);
+}
+function iloraz(x , y) {
+
+    return parseFloat(x) / parseFloat(y);
+}
+
+
+
+    function wynik(typOperacji) {
+        var xzew = document.getElementById('xValue').value;
+        var yzew = document.getElementById('yValue').value;
+        var wynik = document.getElementById('idWynik');
+        var dzialanie;
+
+        if( typOperacji === "+") {
+            dzialanie = suma(xzew, yzew);
+        }
+        if( typOperacji === "-") {
+            dzialanie = roznica(xzew, yzew);
+        }
+        if( typOperacji === "*") {
+            dzialanie = iloczyn(xzew, yzew);
+        }
+        if( typOperacji === "/") {
+            if (parseFloat(yzew) === 0 ) {
+                dzialanie = "blad: dzielenie przez zero";
+            }   else {
+            dzialanie = iloraz(xzew, yzew);
+            }
+        }
+
+        if (isFinite(dzialanie)) {
+            wynik.value = dzialanie;
+        }   else {
+            wynik.value = "0";
+        }
+        console.log(dzialanie);
+
+        wynik.value = dzialanie;
+}
+
+
